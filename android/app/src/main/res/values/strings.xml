@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Manthan</string>
+    <string name="save_here">Save to Manthan</string>
+    <color name="field">#E9F056</color>
+    <color name="pop">#FF5C34</color>
+    <bool name="light_bars">true</bool>
+    <color name="icon_bg">#E9F056</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/field</item>
+        <item name="android:statusBarColor">@color/field</item>
+        <item name="android:navigationBarColor">@color/field</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+</resources>

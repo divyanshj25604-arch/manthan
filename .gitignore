@@ -1,0 +1,6 @@
+node_modules/
+build/
+signing/
+android/app/src/main/assets/
+__pycache__/
+docs/shots/

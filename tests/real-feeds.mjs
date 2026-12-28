@@ -1,0 +1,3 @@
+/** Runs the reader over a folder of real feed files: node tests/real-feeds.mjs <folder> */
+import { readdirSync, readFileSync } from 'node:fs'; import { parseFeed } from '../web/src/core/parse.js';
+let ok = 0, bad = 0; for (const f of readdirSync(process.argv[2]).filter((f) => f.endsWith('.xml'))) { try { const n = parseFeed(readFileSync(`${process.argv[2]}/${f}`, 'utf8'), { id: f, name: f, kind: 'read', topics: ['ai'], mins: 8, feed: 'https://x.com' }); if (!n.length || n.some((i) => !i.title || /&[a-z]+;|<\w/.test(i.title))) throw Error(n.length + ' items'); ok++; } catch (e) { bad++; console.log(f, e.message); } } console.log({ ok, bad });

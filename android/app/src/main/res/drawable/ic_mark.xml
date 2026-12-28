@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The churn: a dial drawn in four turns around one drop. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#351E28" android:strokeWidth="6.5" android:strokeLineCap="round" android:pathData="M54,32 A22,22 0 0 1 73.05,43" />
+    <path android:strokeColor="#351E28" android:strokeWidth="6.5" android:strokeLineCap="round" android:pathData="M76,54 A22,22 0 0 1 54,76" />
+    <path android:strokeColor="#351E28" android:strokeWidth="6.5" android:strokeLineCap="round" android:strokeAlpha="0.4" android:pathData="M43,73.05 A22,22 0 0 1 43,34.95" />
+    <path android:fillColor="#FF5C34" android:pathData="M54,43 C54,43 62,52 62,57 A8,8 0 0 1 46,57 C46,52 54,43 54,43 Z" />
+</vector>

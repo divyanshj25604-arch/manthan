@@ -1,0 +1,33 @@
+name: Test and build
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: bash scripts/setup.sh
+      - run: npm test
+      - run: npm run build
+      - name: Walk through the app in a browser
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install playwright && /tmp/v/bin/playwright install --with-deps chromium
+          /tmp/v/bin/python tests/e2e.py
+      - name: Build the APK
+        env:
+          KEY_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || 'manthan-local' }}
+        run: |
+          # Without the secret (a fork, say) a throwaway key is made. Such a build cannot update the real app.
+          if [ -n "$KEY_B64" ]; then mkdir -p ~/.manthan && echo "$KEY_B64" | base64 -d > ~/.manthan/release.jks; fi
+          npm run apk
+      - uses: actions/upload-artifact@v4
+        with: { name: manthan-apk, path: build/manthan.apk }
+      - name: Publish a release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: cp build/manthan.apk Manthan.apk && gh release create "$GITHUB_REF_NAME" Manthan.apk --title "Manthan $GITHUB_REF_NAME" --generate-notes

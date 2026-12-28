@@ -1,0 +1,26 @@
+{
+  "name": "manthan",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A finite, learning-first alternative to the scroll. Android app.",
+  "scripts": {
+    "build": "node scripts/web.mjs",
+    "dev": "node scripts/web.mjs --serve",
+    "test": "node --test tests/unit/*.test.js",
+    "sim": "node tests/simulate.mjs",
+    "apk": "bash scripts/apk.sh"
+  },
+  "dependencies": {
+    "htm": "^3.1.1",
+    "motion": "^15.0.3",
+    "preact": "^11.3.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "@fontsource/mukta": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.96.0"
+  }
+}
